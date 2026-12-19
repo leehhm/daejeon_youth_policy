@@ -1,0 +1,29 @@
+[Unit]
+Description=Daejeon Youth Policy API
+Wants=network-online.target ollama.service
+After=network-online.target ollama.service
+
+[Service]
+Type=simple
+User=daejeon-policy
+Group=daejeon-policy
+WorkingDirectory=/opt/daejeon-policy
+StateDirectory=daejeon-policy
+StateDirectoryMode=0700
+CacheDirectory=daejeon-policy
+CacheDirectoryMode=0700
+UMask=0077
+EnvironmentFile=/etc/daejeon-policy.env
+Environment=POLICY_DB_BACKEND=mysql
+EnvironmentFile=/etc/daejeon-policy-mysql.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/daejeon-policy/.venv/bin/python -u app.py
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

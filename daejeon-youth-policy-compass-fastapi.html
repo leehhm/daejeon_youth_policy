@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>대전 청년 정책 도우미</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f6f8fa;
+  --surface:#ffffff;
+  --surface-soft:#f6f8fa;
+  --text:#1f2328;
+  --muted:#656d76;
+  --line:#d0d7de;
+  --line-soft:#eaeef2;
+  --primary:#2f81f7;
+  --primary-dark:#1f6feb;
+  --primary-soft:#ddf4ff;
+  --success:#1a7f37;
+  --danger:#cf222e;
+  --header:#0d1117;
+  --header-soft:#161b22;
+  --shadow:0 8px 24px rgba(140,149,159,.16);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Noto Sans KR',sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--primary-dark);text-decoration:none}
+a:hover{text-decoration:none}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 24px 96px}
+
+/* GitHub-like top bar */
+header{
+  margin:0 -24px;
+  padding:16px 24px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--header);
+  color:#fff;
+  border-bottom:1px solid #30363d;
+}
+.mark{
+  width:38px;height:38px;border-radius:8px;
+  background:#21262d;border:1px solid #30363d;
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.wordmark{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.tagline{font-size:12px;color:#8c959f;margin-top:1px}
+
+/* Hero */
+.hero{
+  position:relative;
+  margin-top:34px;
+  padding:44px 42px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#ffffff 0%,#fbfcfd 100%);
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  width:360px;height:360px;
+  right:-160px;top:-180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(47,129,247,.16),rgba(47,129,247,0) 68%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  margin-bottom:14px;padding:5px 10px;
+  border:1px solid #a5d6ff;border-radius:999px;
+  background:#ddf4ff;color:#0969da;
+  font-size:12px;font-weight:700;
+}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:#2da44e}
+h1{
+  position:relative;z-index:1;
+  margin:0 0 12px;
+  max-width:720px;
+  font-size:clamp(32px,5vw,48px);
+  line-height:1.18;
+  letter-spacing:-.045em;
+  font-weight:800;
+}
+.hero p{
+  position:relative;z-index:1;
+  max-width:720px;
+  margin:0 0 26px;
+  color:var(--muted);
+  font-size:15px;
+}
+.tech-stack{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;position:relative;z-index:1}
+.tech-pill{
+  padding:5px 9px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface-soft);color:#57606a;font-size:11px;font-weight:700;
+}
+textarea{
+  position:relative;z-index:1;
+  width:100%;min-height:112px;resize:vertical;
+  padding:16px 17px;
+  border:1px solid #8c959f;border-radius:8px;
+  background:#fff;color:var(--text);
+  font-family:'Noto Sans KR',sans-serif;font-size:15px;line-height:1.7;
+  box-shadow:inset 0 1px 0 rgba(208,215,222,.2);
+}
+textarea:focus{outline:none;border-color:#0969da;box-shadow:0 0 0 3px rgba(9,105,218,.15)}
+textarea::placeholder{color:#8c959f}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px;position:relative;z-index:1}
+.chip{
+  padding:7px 11px;border-radius:6px;
+  border:1px solid var(--line);background:#f6f8fa;color:#57606a;
+  font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:600;cursor:pointer;
+}
+.chip:hover{background:#f3f4f6;border-color:#8c959f;color:var(--text)}
+
+.actions{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+button.primary{
+  border:1px solid rgba(27,31,36,.15);border-radius:6px;
+  background:#2da44e;color:white;
+  padding:10px 18px;
+  font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;cursor:pointer;
+  box-shadow:0 1px 0 rgba(27,31,36,.1), inset 0 1px 0 rgba(255,255,255,.03);
+}
+button.primary:hover{background:#2c974b}
+button.primary:disabled{opacity:.55;cursor:default}
+.reset-link{
+  border:none;background:none;color:#57606a;
+  font-family:'Noto Sans KR',sans-serif;font-size:13px;cursor:pointer;padding:0;
+}
+.reset-link:hover{color:#0969da;text-decoration:underline}
+.validation{margin-top:10px;min-height:20px;color:var(--danger);font-size:13px}
+
+/* Pipeline */
+.pipeline{
+  display:none;margin-top:24px;padding:16px 18px;
+  border:1px solid var(--line);background:#fff;border-radius:10px;
+}
+.pipeline.show{display:block}
+.steps{position:relative;display:flex;justify-content:space-between}
+.steps::before{content:'';position:absolute;top:13px;left:16px;right:16px;height:2px;background:#d8dee4}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;z-index:1}
+.step .dot{
+  width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;border:1px solid var(--line);background:#fff;color:#57606a;
+  font-size:12px;font-weight:700;
+}
+.step.active .dot{background:#0969da;border-color:#0969da;color:#fff}
+.step.done .dot{background:#2da44e;border-color:#2da44e;color:#fff}
+.step .label{margin-top:7px;font-size:11px;color:#8c959f}
+.step.active .label,.step.done .label{color:#24292f;font-weight:600}
+
+.results{display:none}.results.show{display:block}
+section.block{margin-top:34px}
+h2{font-size:20px;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+
+/* Repository-style policy cards */
+.policy-card{
+  background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:20px;margin-bottom:12px;box-shadow:none;opacity:1;transform:none;
+  transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+}
+.policy-head{display:flex;align-items:center;gap:11px;margin-bottom:9px}
+.policy-rank{
+  min-width:30px;height:30px;padding:0 8px;display:flex;align-items:center;justify-content:center;
+  border-radius:6px;background:#ddf4ff;color:#0969da;font-weight:800;font-size:13px;
+}
+.policy-card:first-of-type .policy-rank{background:#0969da;color:#fff}
+.policy-name{flex:1;font-size:16px;font-weight:800;color:#0969da}
+.policy-summary{margin:7px 0 14px;color:#57606a;font-size:13px;line-height:1.75}
+.detail-link{
+  display:inline-flex;align-items:center;gap:5px;margin-top:12px;
+  color:#0969da;font-size:13px;font-weight:700;
+}
+.detail-link:hover{text-decoration:underline}
+
+
+
+
+
+
+.external-search{display:none;margin-top:24px}
+.external-search.show{display:block}
+.google-search-link{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  color:var(--text);transition:.15s ease;
+}
+.google-search-link:hover{border-color:#8c959f;box-shadow:0 3px 12px rgba(27,31,36,.08);transform:translateY(-1px)}
+.google-search-copy{display:flex;flex-direction:column;gap:2px}
+.google-search-title{font-weight:800;font-size:13px;color:#24292f}
+.google-search-desc{font-size:12px;color:#656d76}
+.google-search-arrow{font-size:18px;color:#0969da}
+
+@media (max-width:720px){
+  .wrap{padding:0 16px 72px}
+  header{margin:0 -16px;padding:14px 16px}
+  .hero{padding:28px 20px}
+  h1{font-size:32px}
+    .google-search-link{align-items:flex-start}
+}
+
+/* =========================
+   Dark mode overrides
+========================= */
+
+:root{
+  --bg:#0d1117;
+  --surface:#161b22;
+  --surface-soft:#21262d;
+  --text:#f0f6fc;
+  --muted:#8b949e;
+  --line:#30363d;
+  --line-soft:#21262d;
+  --primary:#58a6ff;
+  --primary-dark:#58a6ff;
+  --primary-soft:#0d419d;
+  --success:#3fb950;
+  --danger:#ff7b72;
+  --header:#010409;
+  --header-soft:#161b22;
+  --shadow:0 12px 32px rgba(0,0,0,.28);
+}
+
+body{
+  background:
+    radial-gradient(circle at 85% 8%, rgba(31,111,235,.13), transparent 28%),
+    radial-gradient(circle at 12% 16%, rgba(63,185,80,.07), transparent 22%),
+    var(--bg);
+  color:var(--text);
+}
+
+header{
+  background:rgba(1,4,9,.94);
+  border-bottom-color:#21262d;
+  backdrop-filter:blur(10px);
+}
+
+.mark{
+  background:#161b22;
+  border-color:#30363d;
+}
+
+.tagline{color:#8b949e}
+
+.hero{
+  background:
+    linear-gradient(180deg,rgba(22,27,34,.98) 0%,rgba(13,17,23,.98) 100%);
+  border-color:#30363d;
+  box-shadow:var(--shadow);
+}
+
+.hero::after{
+  background:radial-gradient(circle,rgba(88,166,255,.16),rgba(88,166,255,0) 68%);
+}
+
+.hero-badge{
+  border-color:#1f6feb;
+  background:rgba(31,111,235,.13);
+  color:#79c0ff;
+}
+
+.hero-badge::before{background:#3fb950}
+.hero p{color:#8b949e}
+
+.tech-pill{
+  border-color:#30363d;
+  background:#161b22;
+  color:#c9d1d9;
+}
+
+textarea{
+  background:#0d1117;
+  color:#f0f6fc;
+  border-color:#484f58;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.01);
+}
+
+textarea:focus{
+  border-color:#58a6ff;
+  box-shadow:0 0 0 3px rgba(88,166,255,.18);
+}
+
+textarea::placeholder{color:#6e7681}
+
+.chip{
+  border-color:#30363d;
+  background:#21262d;
+  color:#c9d1d9;
+}
+
+.chip:hover{
+  background:#30363d;
+  border-color:#6e7681;
+  color:#f0f6fc;
+}
+
+button.primary{
+  background:#238636;
+  border-color:rgba(240,246,252,.1);
+  box-shadow:0 0 transparent;
+}
+
+button.primary:hover{background:#2ea043}
+
+.reset-link{color:#8b949e}
+.reset-link:hover{color:#58a6ff}
+
+.validation{color:#ff7b72}
+
+.query-quality{
+  display:none;
+  margin-top:12px;
+  padding:12px 14px;
+  border:1px solid #9e6a03;
+  border-radius:8px;
+  background:rgba(158,106,3,.12);
+  color:#e3b341;
+  font-size:12.5px;
+  line-height:1.65;
+}
+
+.query-quality.show{display:block}
+.query-quality strong{color:#f2cc60}
+
+.pipeline{
+  border-color:#30363d;
+  background:#161b22;
+}
+
+.steps::before{background:#30363d}
+
+.step .dot{
+  border-color:#30363d;
+  background:#0d1117;
+  color:#8b949e;
+}
+
+.step.active .dot{
+  background:#1f6feb;
+  border-color:#1f6feb;
+  color:white;
+}
+
+.step.done .dot{
+  background:#238636;
+  border-color:#238636;
+  color:white;
+}
+
+.step .label{color:#8b949e}
+.step.active .label,.step.done .label{color:#f0f6fc}
+
+h2{color:#f0f6fc}
+
+.policy-card{
+  background:#161b22;
+  border-color:#30363d;
+  box-shadow:none;
+}
+
+.policy-rank{
+  background:#0d419d;
+  color:#79c0ff;
+}
+
+.policy-card:first-of-type .policy-rank{
+  background:#1f6feb;
+  color:#fff;
+}
+
+.policy-name{color:#58a6ff}
+.policy-summary{color:#c9d1d9}
+
+
+
+.detail-link{color:#58a6ff}
+
+
+
+
+
+
+
+
+.google-search-link{
+  border-color:#30363d;
+  background:#161b22;
+  color:#f0f6fc;
+}
+
+.google-search-link:hover{
+  border-color:#6e7681;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+
+.google-search-title{color:#f0f6fc}
+.google-search-desc{color:#8b949e}
+.google-search-arrow{color:#58a6ff}
+
+.search-loading > div{flex:1;min-width:0}
+.search-progress-label{display:flex;justify-content:space-between;gap:12px;margin-top:16px;color:#8b949e;font-size:13px}
+.search-progress-label b{color:#58a6ff;font-variant-numeric:tabular-nums}
+.search-progress{display:block;width:100%;height:8px;margin-top:8px;accent-color:#58a6ff}
+/* 검색 대기 화면 */
+.search-loading[hidden]{display:none}
+.search-loading{display:flex;align-items:center;justify-content:center;gap:18px;padding:28px 20px;margin-bottom:20px;border:1px solid #30363d;border-radius:16px;background:#161b22;color:#f0f6fc;text-align:left}
+.search-loading-spinner{width:32px;height:32px;flex-shrink:0;border:3px solid #30363d;border-top-color:#58a6ff;border-radius:50%;animation:search-spin 1s linear infinite}
+.search-loading strong{display:block;font-size:16px}
+.search-loading p{margin:8px 0 0;color:#8b949e;font-size:14px;line-height:1.6}
+@keyframes search-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.search-loading-spinner{animation:none;border-color:#58a6ff}}
+
+
+/* 정책 상세 팝업과 검색 후 배치 */
+.policy-open{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;font:inherit;color:var(--text);cursor:pointer}
+.policy-open:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+.policy-summary{display:block}
+.policy-dialog{width:min(680px,calc(100% - 32px));max-height:85vh;max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px #0009;overflow:auto}
+.policy-dialog::backdrop{background:rgba(1,4,9,.78);backdrop-filter:blur(4px)}
+.policy-dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 24px 16px;border-bottom:1px solid var(--line)}
+.policy-dialog-header h2{margin:4px 0 0;font-size:22px;overflow-wrap:anywhere}
+.policy-dialog-label{color:var(--primary);font-size:12px;font-weight:700}
+.policy-dialog-close{flex:none;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--surface-soft);color:var(--text);font:inherit;font-size:22px;cursor:pointer}
+.policy-dialog-body{padding:20px 24px}
+.policy-detail-section + .policy-detail-section{margin-top:22px}
+.policy-detail-section h3{margin:0 0 8px;font-size:15px;color:var(--primary)}
+.policy-detail-section p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.85}
+.policy-dialog-footer{padding:0 24px 24px}
+.policy-dialog-footer p{font-size:12px;color:var(--muted);line-height:1.7}
+.policy-dialog-footer .detail-link{display:inline-flex;padding:10px 14px;border:1px solid var(--line);border-radius:8px;margin:0}
+.policy-dialog-footer .detail-link[hidden]{display:none}
+body.policy-dialog-open{overflow:hidden}
+body.search-active .hero{padding:24px;margin-top:32px}
+body.search-active .hero h1{font-size:22px;line-height:1.4}
+body.search-active .hero > p,body.search-active .hero-badge,body.search-active .tech-stack,body.search-active .chips{display:none}
+body.search-active textarea{min-height:88px}
+body.search-active .actions{margin-top:12px}
+#results,#pipeline{scroll-margin-top:20px}
+@media(max-width:600px){.policy-dialog-header,.policy-dialog-body{padding:18px}.policy-dialog-header h2{font-size:19px}.policy-dialog-footer{padding:0 18px 18px}}
+
+
+/* 첫 질문 이후: 왼쪽 상담 대화, 오른쪽 정책 결과 */
+.chat-history,.chat-input-hint{display:none}
+.policy-panel{display:none;min-width:0}
+.policy-placeholder{padding:72px 28px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center;background:var(--surface)}
+.policy-placeholder strong{display:block;margin-bottom:10px;color:var(--text);font-size:20px}
+body.search-active .wrap{max-width:1440px}
+body.search-active .chat-workspace{display:grid;grid-template-columns:minmax(340px,.9fr) minmax(0,1.1fr);gap:24px;align-items:start;margin-top:24px;scroll-margin-top:20px}
+body.search-active .hero{grid-column:1;margin:0;padding:22px;position:sticky;top:20px;display:flex;flex-direction:column;height:calc(100dvh - 40px);min-height:520px;max-height:900px}
+body.search-active .hero h1{font-size:22px;flex:none;margin:0 0 18px}
+body.search-active .hero::after{display:none}
+body.search-active .policy-panel{display:block;grid-column:2}
+body.search-active .chat-history{display:flex;flex-direction:column;gap:22px;flex:1;min-height:180px;overflow:auto;overscroll-behavior:contain;padding:4px 4px 18px;margin-bottom:16px;scrollbar-width:thin}
+body.search-active .hero textarea{min-height:78px;height:78px;max-height:180px;resize:vertical;flex:none;font-size:14px}
+body.search-active .actions{justify-content:space-between;flex:none;margin-top:10px}
+body.search-active .chat-input-hint{display:block;margin-top:8px;color:var(--muted);font-size:11px}
+body.search-active .validation{flex:none;min-height:0;margin-top:8px}
+body.search-active .validation:empty{display:none}
+body.search-active .query-quality{flex:none;font-size:12px;max-height:100px;overflow:auto}
+body.search-active .pipeline{margin-top:0}
+body.search-active .results section.block:first-child{margin-top:0}
+.chat-turn{display:flex;flex-direction:column;gap:14px}
+.chat-message{max-width:94%;border:1px solid var(--line);border-radius:14px;padding:13px 15px;overflow-wrap:anywhere;flex:none}
+.chat-message-user{align-self:flex-end;background:#163b63;border-color:#245b8e;border-bottom-right-radius:4px}
+.chat-message-assistant{align-self:flex-start;background:var(--surface-soft);border-bottom-left-radius:4px}
+.chat-turn.is-selected .chat-message-assistant{border-color:#388bfd}
+.chat-message-label{display:block;font-size:11px;font-weight:700;color:#8dbdf5;margin-bottom:6px}
+.chat-message .chat-message-text{margin:0;color:inherit;white-space:pre-wrap;font-size:14px;line-height:1.8}
+.chat-message-error{border-color:#8e3939;color:#ffb0a7}
+.chat-message-pending .chat-message-text{color:var(--muted)}
+.chat-message-pending .chat-message-label::after{content:' · 답변 준비 중';font-weight:400}
+.storage-notice{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.7;flex:none}
+.answer-feedback{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.answer-feedback button{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--surface);color:var(--muted);font:inherit;font-size:11px;cursor:pointer}
+.answer-feedback button:hover,.answer-feedback button[aria-pressed="true"]{color:var(--primary);border-color:var(--primary)}
+.answer-feedback button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.answer-feedback button:disabled{opacity:.6;cursor:wait}
+.feedback-status,.case-reference{font-size:11px;color:var(--muted);line-height:1.6}
+.feedback-status{flex-basis:100%}
+.feedback-form{display:flex;flex-direction:column;gap:8px;flex-basis:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.feedback-form[hidden],.answer-feedback [hidden]{display:none}
+.feedback-form label{font-size:12px;color:var(--text)}
+.feedback-policy-options{margin:0;padding:10px;border:1px solid var(--line);border-radius:6px;min-width:0}
+.feedback-policy-options legend{font-size:12px;padding:0 4px}
+.feedback-policy-options label{display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;overflow-wrap:anywhere}
+.feedback-policy-options input[type="checkbox"]{width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--primary)}
+.feedback-form select{width:100%;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface-soft);color:var(--text);font:inherit;font-size:12px}
+body.search-active .hero .feedback-form textarea{height:72px;min-height:72px;max-height:160px;padding:8px 10px;font-size:12px;background:var(--surface-soft);border-color:var(--line)}
+.feedback-form select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.feedback-form-actions{display:flex;flex-wrap:wrap;gap:8px}
+.feedback-form .feedback-submit{color:var(--primary);border-color:var(--primary)}
+.feedback-links{display:flex;flex-direction:column;gap:5px;flex-basis:100%;font-size:12px}
+.case-reference{display:block;margin-top:10px}
+.chat-workspace .search-loading{padding:20px 14px}
+@media(max-width:860px){
+ body.search-active .chat-workspace{grid-template-columns:minmax(0,1fr);gap:24px}
+ body.search-active .hero{position:static;grid-column:1;height:auto;min-height:0;max-height:none;padding:20px}
+ body.search-active .policy-panel{grid-column:1}
+ body.search-active .chat-history{max-height:46dvh;min-height:180px;flex:auto}
+ body.search-active .hero h1{font-size:21px}
+ body.search-active .hero textarea{font-size:16px}
+ .chat-message{max-width:96%}
+ .policy-placeholder{padding:32px 20px}
+}
+
+/* 정책 카드는 마우스와 키보드로 선택할 때 강조합니다. */
+.policy-card:hover,.policy-card:focus-within{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary);transform:translateY(-1px)}
+.policy-application{display:grid;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.45}
+.policy-application-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.policy-application-status{padding:2px 7px;border-radius:6px;background:var(--surface-soft);color:#c9d1d9;font-weight:700}
+.policy-application-status[data-status="open"]{background:#173423;color:#86e3a0}
+.policy-application-status[data-status="upcoming"]{background:#172e49;color:#a5d0ff}
+.policy-application-period{margin:0;color:#adb8c4}
+.policy-application .detail-link{justify-self:start;margin:0;padding:5px 0}
+.eligibility-checks{display:grid;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #30363d;text-align:left;line-height:1.45}
+.eligibility-heading{font-size:14px;color:#f0f6fc}
+.eligibility-item{display:grid;gap:2px;font-size:13px;color:#c9d1d9}
+.eligibility-item q{color:#adb8c4;white-space:pre-line;overflow-wrap:anywhere}
+.eligibility-note{font-size:12px;color:#adb8c4}
+
+/* 화면 크기에 맞춰 대화와 정책 영역을 채웁니다. */
+.wrap{width:100%;max-width:none;min-height:100dvh;margin:0;padding:0 20px 20px}
+header{margin:0 -20px;padding:16px 20px;flex-shrink:0}
+body.search-active .wrap{max-width:none}
+@media(min-width:861px){
+ body.search-active{overflow:hidden}
+ body.search-active .wrap{height:100dvh;display:flex;flex-direction:column}
+ body.search-active .no-rag-notice{flex-shrink:0}
+ body.search-active .chat-workspace{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch;margin-top:20px;gap:20px}
+ body.search-active .hero{height:100%;min-height:0;max-height:none;position:static;top:auto}
+ body.search-active .chat-history{min-height:0}
+ body.search-active .policy-panel{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 4px 4px}
+}
+@media(max-width:720px){
+ .wrap{padding:0 12px 16px}
+ header{margin:0 -12px;padding:14px 12px}
+ body.search-active .chat-workspace{gap:16px;margin-top:16px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="mark" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 30 30" fill="none">
+      <circle cx="15" cy="15" r="13" stroke="white" stroke-width="1.5"/>
+      <path d="M15 6 L18 15 L15 24 L12 15 Z" fill="white"/>
+    </svg>
+  </div>
+  <div>
+    <div class="wordmark">대전 청년 정책 도우미</div>
+    <div class="tagline">Daejeon Youth Policy Assistant</div>
+  </div>
+</header>
+
+<main class="chat-workspace" id="chatWorkspace">
+<section class="hero" aria-label="정책 상담 대화">
+
+  <div class="hero-badge">AI 정책 검색 서비스</div>
+
+  <h1>
+    지금 상황을 편하게 말씀해 주세요.
+  </h1>
+
+  <p>
+    상황을 편하게 알려주시면, 필요한 조건을 함께 확인하고 도움이 될 정책을 찾아드려요.
+  </p>
+
+  <div class="tech-stack" aria-label="사용 기술">
+    <span class="tech-pill">Hybrid Search</span>
+    <span class="tech-pill">FAISS</span>
+    <span class="tech-pill">TF-IDF</span>
+    <span class="tech-pill">Qwen2.5</span>
+  </div>
+
+  <div class="chat-history" id="chatHistory" role="log" aria-label="질문과 답변" aria-live="polite" aria-relevant="additions text"></div>
+
+  <textarea
+    aria-label="정책 상담 메시지"
+    id="queryInput"
+    maxlength="2000"
+    placeholder="예: 대전에 사는 24살 취업 준비생인데 받을 수 있는 지원이 있어?"
+  ></textarea>
+
+  <div class="chips">
+
+    <button
+      class="chip"
+      data-q="대전에 사는 24살 취업 준비생인데 받을 수 있는 지원이 있어?"
+    >
+      취업 준비생 예시
+    </button>
+
+    <button
+      class="chip"
+      data-q="대전에 사는 대학생인데 자취 중이라 월세 지원을 받고 싶어."
+    >
+      자취 대학생 예시
+    </button>
+
+    <button
+      class="chip"
+      data-q="대전에서 창업을 준비하는 29살인데 지원 정책이 있을까?"
+    >
+      예비 창업자 예시
+    </button>
+
+  </div>
+
+  <div class="actions">
+
+    <button
+      class="primary"
+      id="searchBtn"
+    >
+      정책 찾아보기
+    </button>
+
+    <button
+      class="reset-link"
+      id="resetBtn"
+      style="display:none;"
+    >
+      새 대화
+    </button>
+
+  </div>
+
+  <div class="chat-input-hint">Enter로 보내기 · Shift+Enter로 줄바꿈</div>
+  <div class="storage-notice">상담 내용은 답변 개선을 위해 저장돼요. 이름·연락처 등 개인정보는 입력하지 마세요.<br>개인정보를 제외하고 검토한 상담 사례만 다른 답변에 참고해요.</div>
+
+  <div
+    class="validation"
+    id="validationMsg"
+  ></div>
+
+  <div
+    class="query-quality"
+    id="queryQuality"
+  ></div>
+
+</section>
+
+<section class="policy-panel" id="policyPanel" aria-label="추천 정책">
+  <div class="policy-placeholder" id="policyPlaceholder"><strong>나에게 맞는 정책</strong>대화를 보내면 관련 정책을 이곳에서 확인할 수 있어요.</div>
+
+<div
+  class="pipeline"
+  id="pipeline"
+>
+
+  <div class="search-loading" id="searchLoading" role="status" aria-live="polite" hidden>
+    <span class="search-loading-spinner" aria-hidden="true"></span>
+    <div><strong>상담 답변을 준비하고 있어요</strong><p>이전 대화와 필요한 정책 정보를 확인하고 있어요. 잠시만 기다려주세요.</p>
+      <div class="search-progress-label"><span id="searchProgressLabel">예상 진행률</span><b id="searchProgressPercent">0%</b></div>
+      <progress class="search-progress" id="searchProgress" max="100" value="0" aria-label="예상 검색 진행률"></progress>
+    </div>
+  </div>
+
+  <div class="steps">
+
+    <div class="step" data-step="1">
+      <div class="dot">1</div>
+      <div class="label">조건 읽기</div>
+    </div>
+
+    <div class="step" data-step="2">
+      <div class="dot">2</div>
+      <div class="label">정책 검색</div>
+    </div>
+
+    <div class="step" data-step="3">
+      <div class="dot">3</div>
+      <div class="label">맞춤 정리</div>
+    </div>
+
+    <div class="step" data-step="4">
+      <div class="dot">4</div>
+      <div class="label">답변 작성</div>
+    </div>
+
+  </div>
+
+</div>
+
+<div
+  class="results"
+  id="results"
+  role="region"
+  aria-labelledby="policyTitle"
+>
+
+<section class="block">
+
+    <h2 id="policyTitle">
+      정책추천
+    </h2>
+
+    <div
+      id="policyList"
+    ></div>
+
+  </section>
+
+<div
+    class="external-search"
+    id="externalSearch"
+  >
+    <a
+      id="googleSearchLink"
+      class="google-search-link"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="google-search-copy">
+        <span class="google-search-title">Google에서 추가로 검색하기</span>
+        <span class="google-search-desc">추천 결과가 부족하다면 같은 질문으로 웹 검색을 이어갈 수 있어요.</span>
+      </span>
+      <span class="google-search-arrow">↗</span>
+    </a>
+  </div>
+
+</div>
+
+</section>
+</main>
+
+</div>
+
+
+<dialog class="policy-dialog" id="policyDialog" aria-labelledby="policyDialogTitle">
+  <div class="policy-dialog-header">
+    <div><span class="policy-dialog-label">찾아드린 정책</span><h2 id="policyDialogTitle"></h2></div>
+    <button class="policy-dialog-close" id="policyDialogClose" type="button" aria-label="정책 상세 닫기">×</button>
+  </div>
+  <div class="policy-dialog-body">
+    <div id="policyDialogDetails"></div>
+  </div>
+  <div class="policy-dialog-footer">
+    <p>실제 신청 가능 여부와 모집 기간, 세부 자격요건은 공식 공고를 확인해주세요.</p>
+    <a class="detail-link" id="policyDialogLink" target="_blank" rel="noopener noreferrer" hidden>공식 페이지 보기 ↗</a>
+  </div>
+</dialog>
+
+<script>
+
+/* =========================
+   API
+========================= */
+
+const API_URL = "/chat";
+
+
+/* =========================
+   DOM
+========================= */
+
+const els = {
+
+  input:
+    document.getElementById("queryInput"),
+
+  searchBtn:
+    document.getElementById("searchBtn"),
+
+  resetBtn:
+    document.getElementById("resetBtn"),
+
+  validation:
+    document.getElementById("validationMsg"),
+
+  queryQuality:
+    document.getElementById("queryQuality"),
+
+  pipeline:
+    document.getElementById("pipeline"),
+
+  results:
+    document.getElementById("results"),
+
+  policyTitle:
+    document.getElementById("policyTitle"),
+
+  policyList:
+    document.getElementById("policyList"),
+
+  externalSearch:
+    document.getElementById("externalSearch"),
+
+  googleSearchLink:
+    document.getElementById("googleSearchLink")
+
+};
+
+
+/* =========================
+   Example buttons
+========================= */
+
+document
+  .querySelectorAll(".chip")
+  .forEach(chip => {
+
+    chip.addEventListener(
+      "click",
+      () => {
+
+        els.input.value =
+          chip.dataset.q;
+
+        els.input.focus();
+
+      }
+    );
+
+  });
+
+
+/* =========================
+   Steps
+========================= */
+
+function setStep(
+  number,
+  state
+){
+
+  const step =
+    els.pipeline.querySelector(
+      `.step[data-step="${number}"]`
+    );
+
+  if(!step){
+    return;
+  }
+
+  step.classList.remove(
+    "active",
+    "done"
+  );
+
+  if(state){
+    step.classList.add(state);
+  }
+
+}
+
+
+function resetSteps(){
+
+  [1,2,3,4].forEach(
+    number => {
+
+      setStep(
+        number,
+        null
+      );
+
+    }
+  );
+
+}
+
+
+/* =========================
+   Escape
+========================= */
+
+function escapeHtml(value){
+
+  return String(
+    value ?? ""
+  )
+
+  .replaceAll(
+    "&",
+    "&amp;"
+  )
+
+  .replaceAll(
+    "<",
+    "&lt;"
+  )
+
+  .replaceAll(
+    ">",
+    "&gt;"
+  )
+
+  .replaceAll(
+    '"',
+    "&quot;"
+  )
+
+  .replaceAll(
+    "'",
+    "&#039;"
+  );
+
+}
+
+
+/* =========================
+   Policies
+========================= */
+
+let currentPolicies = [];
+let currentPolicyAnswer = "";
+let currentPolicyQuery = "";
+let lastPolicyTrigger = null;
+
+const policyDialog = document.getElementById("policyDialog");
+const composer = document.querySelector(".hero");
+const composerHeading = composer.querySelector("h1");
+const initialComposerHeading = composerHeading.textContent;
+
+const chatHistory = document.getElementById("chatHistory");
+const policyPanel = document.getElementById("policyPanel");
+const policyPlaceholder = document.getElementById("policyPlaceholder");
+const conversationTurns = [];
+let conversationId = null;
+let feedbackSavePending = false;
+let selectedConversationIndex = -1;
+
+function scrollToContent(element){
+  element.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    block: "start"
+  });
+}
+
+function scrollChat(){
+  chatHistory.scrollTop = chatHistory.scrollHeight;
+}
+
+function setResultsLayout(active){
+  document.body.classList.toggle("search-active", active);
+  composerHeading.textContent = active ? "청년 정책 상담" : initialComposerHeading;
+  els.input.placeholder = active
+    ? "궁금한 내용을 메시지로 보내주세요."
+    : "예: 대전에 사는 24살 취업 준비생인데 받을 수 있는 지원이 있어?";
+  els.searchBtn.textContent = active ? "보내기" : "정책 찾아보기";
+}
+
+function resetPolicyDetails(){
+  if(policyDialog.open) policyDialog.close();
+  currentPolicies = [];
+  currentPolicyAnswer = "";
+  currentPolicyQuery = "";
+}
+
+function createChatMessage(role, text){
+  const bubble = document.createElement("div");
+  bubble.className = `chat-message chat-message-${role}`;
+  const label = document.createElement("span");
+  label.className = "chat-message-label";
+  label.textContent = role === "user" ? "나" : "정책 도우미";
+  const paragraph = document.createElement("p");
+  paragraph.className = "chat-message-text";
+  paragraph.textContent = text;
+  bubble.append(label, paragraph);
+  return bubble;
+}
+
+function buildConversationHistory(){
+  // 이전 질문, 답변, 추천 정책 순서를 배열로 정리해 후속 질문을 해석할 수 있게 합니다.
+  return conversationTurns.flatMap(turn => {
+    // 답변에 실패했던 질문도 사용자가 알려준 상황이므로 보존합니다.
+    // 서버 오류 문구는 도우미의 상담 답변으로 전달하지 않습니다.
+    if(!turn.data) return [{role: "user", content: turn.query}];
+    const reply = turn.data.reply || turn.reply.querySelector(".chat-message-text").textContent;
+    const policies = Array.isArray(turn.data.results) ? turn.data.results : [];
+    const references = policies.length
+      ? "\n참고 정책(순서대로): " + policies.map(policy => policy.policy_name).join(" / ") : "";
+    return [
+      {role: "user", content: turn.query},
+      {role: "assistant", content: reply + references, policies: policies.map(policy => policy.policy_name)}
+    ];
+  });
+}
+
+function startChatTurn(query){
+  const index = conversationTurns.length;
+  const node = document.createElement("div");
+  node.className = "chat-turn";
+  const reply = createChatMessage("assistant", "말씀하신 내용을 살펴보고 있어요. 잠시만 기다려주세요.");
+  reply.classList.add("chat-message-pending");
+  node.append(createChatMessage("user", query), reply);
+  conversationTurns.push({query, node, reply, data: null});
+  chatHistory.append(node);
+  scrollChat();
+  return index;
+}
+
+function finishChatTurn(index, data, error){
+  // 서버 응답으로 대기 중인 말풍선을 바꾸고, 추천이 있으면 해당 상담의 정책 카드를 표시합니다.
+  const turn = conversationTurns[index];
+  turn.reply.classList.remove("chat-message-pending");
+  const message = turn.reply.querySelector(".chat-message-text");
+  if(error){
+    turn.reply.classList.add("chat-message-error");
+    message.textContent = error;
+  }else{
+    turn.data = data;
+    if(typeof data.memory?.conversation_id === "string") conversationId = data.memory.conversation_id;
+    const policies = Array.isArray(data.results) ? data.results : [];
+    message.textContent = typeof data.reply === "string" && data.reply.trim()
+      ? data.reply.trim()
+      : (policies.length
+        ? `질문에 맞는 정책 ${policies.length}개를 찾았어요. 정책을 누르면 자세히 볼 수 있어요.`
+        : "관련 정책을 찾지 못했어요. 상황을 조금 더 구체적으로 알려주세요.");
+    addAnswerFeedback(turn, data.memory);
+    if(policies.length) selectConversationTurn(index);
+  }
+  scrollChat();
+}
+
+function addAnswerFeedback(turn, memory){
+  // 구버전 서버 응답도 표시할 수 있습니다.
+  if(!memory) return;
+  if(memory.referenced_cases > 0){
+    const reference = document.createElement("span");
+    reference.className = "case-reference";
+    reference.textContent = "검토된 상담 사례를 함께 참고했어요.";
+    turn.reply.append(reference);
+  }
+  const group = document.createElement("div");
+  group.className = "answer-feedback";
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "이 답변 평가");
+  const status = document.createElement("span");
+  status.className = "feedback-status";
+  status.setAttribute("role", "status");
+  if(!memory.saved){
+    status.textContent = "답변은 준비했지만 상담 기록을 저장하지 못했어요.";
+    group.append(status);
+    turn.reply.append(group);
+    return;
+  }
+  const policies = Array.isArray(turn.data.results) ? turn.data.results : [];
+  let selected = null;
+  let retryAction = null;
+  function button(label){
+    const item = document.createElement("button");
+    item.type = "button";
+    item.textContent = label;
+    return item;
+  }
+  const positive = button("도움이 됐어요");
+  const negative = button("아쉬워요");
+  positive.setAttribute("aria-pressed", "false");
+  negative.setAttribute("aria-pressed", "false");
+  negative.setAttribute("aria-expanded", "false");
+  const form = document.createElement("form");
+  form.className = "feedback-form";
+  form.id = `feedback-form-${memory.record_id}`;
+  form.hidden = true;
+  negative.setAttribute("aria-controls", form.id);
+
+  function labeledControl(labelText, element, suffix){
+    element.id = `feedback-${suffix}-${memory.record_id}`;
+    const label = document.createElement("label");
+    label.htmlFor = element.id;
+    label.textContent = labelText;
+    form.append(label, element);
+    return label;
+  }
+  const reason = document.createElement("select");
+  reason.required = true;
+  const reasonPlaceholder = document.createElement("option");
+  reasonPlaceholder.value = "";
+  reasonPlaceholder.textContent = "아쉬운 이유를 선택해주세요";
+  reasonPlaceholder.disabled = true;
+  reasonPlaceholder.selected = true;
+  reason.append(reasonPlaceholder);
+  [
+    ["mismatch", "정책이 내 조건과 안 맞아요"],
+    ["explanation", "설명이 어렵거나 부족해요"],
+    ["outdated", "정보가 틀리거나 오래됐어요"]
+  ].forEach(([value, label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    reason.append(option);
+  });
+  reason.value = "";
+  labeledControl("어떤 점이 아쉬웠나요?", reason, "reason");
+
+  const target = document.createElement("select");
+  const all = document.createElement("option");
+  all.value = "";
+  all.textContent = "추천 전체";
+  target.append(all);
+  policies.forEach((policy, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = policy.policy_name;
+    target.append(option);
+  });
+  const targetLabel = labeledControl("어떤 정책인가요?", target, "policy");
+  const multipleTargets = document.createElement("fieldset");
+  multipleTargets.className = "feedback-policy-options";
+  const legend = document.createElement("legend");
+  legend.textContent = "맞지 않는 정책 (여러 개 선택 가능)";
+  multipleTargets.append(legend);
+  function policyCheckbox(text){
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = true;
+    const caption = document.createElement("span");
+    caption.textContent = text;
+    label.append(checkbox, caption);
+    multipleTargets.append(label);
+    return checkbox;
+  }
+  const selectAll = policyCheckbox("전체 선택");
+  const policyChecks = policies.map(policy => policyCheckbox(policy.policy_name));
+  selectAll.addEventListener("change", () => {
+    policyChecks.forEach(checkbox => { checkbox.checked = selectAll.checked; });
+    selectAll.indeterminate = false;
+  });
+  policyChecks.forEach(checkbox => checkbox.addEventListener("change", () => {
+    const count = policyChecks.filter(item => item.checked).length;
+    selectAll.checked = count === policyChecks.length;
+    selectAll.indeterminate = count > 0 && count < policyChecks.length;
+  }));
+  form.append(multipleTargets);
+  const reasonHint = document.createElement("div");
+  reasonHint.className = "feedback-status";
+  reasonHint.setAttribute("role", "status");
+  reasonHint.hidden = true;
+  form.append(reasonHint);
+  const details = document.createElement("textarea");
+  details.maxLength = 1000;
+  details.rows = 3;
+  labeledControl("자세한 내용 (선택)", details, "details");
+  const actions = document.createElement("div");
+  actions.className = "feedback-form-actions";
+  const submit = button("");
+  submit.type = "submit";
+  submit.className = "feedback-submit";
+  const cancel = button("닫기");
+  actions.append(submit, cancel);
+  form.append(actions);
+  const retry = button("다시 시도하기");
+  retry.hidden = true;
+  const links = document.createElement("div");
+  links.className = "feedback-links";
+
+  function closeForm(){
+    form.hidden = true;
+    negative.setAttribute("aria-expanded", "false");
+  }
+  function updateReason(){
+    const options = {
+      mismatch: ["다른 정책 추천받기", "어떤 조건이 다른지 알려주시면 더 정확하게 찾아드려요."],
+      explanation: ["쉽게 다시 설명받기", "어떤 부분을 더 쉽게 또는 자세히 알고 싶으세요?"],
+      outdated: ["확인 요청 남기기", "틀렸거나 오래된 부분을 알려주세요. 확인할 내용으로 남길게요."]
+    };
+    const choice = options[reason.value];
+    const needsPolicy = Boolean(choice) && reason.value !== "explanation" && policies.length > 0;
+    const multiple = needsPolicy && reason.value === "mismatch";
+    target.hidden = !needsPolicy || multiple;
+    targetLabel.hidden = !needsPolicy || multiple;
+    multipleTargets.hidden = !multiple;
+    [submit.textContent, details.placeholder] = choice || ["이유를 선택해주세요", "추가로 알려주실 내용을 적어주세요."];
+    submit.dataset.needsReason = String(!choice);
+    submit.disabled = !choice || els.searchBtn.disabled || feedbackSavePending;
+    reasonHint.textContent = !policies.length && reason.value === "mismatch"
+      ? "이 답변에는 추천 정책이 없어요. 원하시는 조건을 적어주시면 다시 찾아볼게요."
+      : (!policies.length && reason.value === "outdated"
+        ? "정책이 지정되지 않은 답변으로 확인 요청을 남겨요. 틀린 내용을 적어주세요." : "");
+    reasonHint.hidden = !reasonHint.textContent;
+  }
+  function canAct(){
+    if(els.searchBtn.disabled || feedbackSavePending){
+      status.textContent = "현재 답변이나 평가 처리가 끝난 뒤 다시 눌러주세요.";
+      return false;
+    }
+    return true;
+  }
+  function showOfficialLinks(policyIndex){
+    links.replaceChildren();
+    const selectedPolicies = policyIndex === null ? policies : [policies[policyIndex]];
+    selectedPolicies.forEach(policy => {
+      try{
+        const url = new URL(policy.url);
+        if(!["http:", "https:"].includes(url.protocol)) return;
+        const link = document.createElement("a");
+        link.href = url.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = `${policy.policy_name} · 공식 안내 보기`;
+        links.append(link);
+      }catch{}
+    });
+  }
+  function makeFollowup(payload){
+    const selectedIndices = payload.policy_indices ?? (payload.policy_index === null ? null : [payload.policy_index]);
+    const policyName = selectedIndices === null
+      ? "앞서 추천한 정책들"
+      : selectedIndices.map(index => `‘${String(policies[index].policy_name).slice(0, 400)}’`).join(", ");
+    const instruction = payload.reason === "mismatch"
+      ? (policies.length
+        ? `${policyName}은 제 조건에 맞지 않아요. 해당 정책을 제외하고 다른 정책을 찾아주세요.`
+        : `‘${turn.query.slice(0, 240)}’에 대한 안내가 제 조건에 맞지 않아요. 제 상황에 맞는 정책을 다시 찾아주세요.`)
+      : `‘${turn.query.slice(0, 240)}’에 대한 답변을 더 쉽고 구체적으로 다시 설명해 주세요.`;
+    return {
+      queryOverride: (instruction + (payload.details ? `\n추가 설명: ${payload.details}` : "")).slice(0, 2000),
+      feedbackContext: {record_id: memory.record_id, token: memory.feedback_token}
+    };
+  }
+  async function followup(action){
+    if(!canAct()) return;
+    retry.hidden = true;
+    status.textContent = "평가는 저장했어요. 요청하신 답변을 준비할게요.";
+    const succeeded = await runPipeline(action);
+    if(succeeded){
+      retryAction = null;
+      status.textContent = "평가를 반영한 새 답변을 아래에 준비했어요.";
+    }else{
+      retryAction = action;
+      retry.hidden = false;
+      status.textContent = "평가는 저장했지만 새 답변을 준비하지 못했어요. 다시 시도할 수 있어요.";
+    }
+  }
+  async function saveFeedback(payload){
+    if(!canAct()) return;
+    setFeedbackSaving(true);
+    status.textContent = "평가를 저장하고 있어요…";
+    let result;
+    try{
+      const response = await fetch(`/feedback/${encodeURIComponent(memory.record_id)}`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({token: memory.feedback_token, ...payload})
+      });
+      result = await response.json();
+      if(!response.ok || !result.saved){
+        throw new Error(typeof result.detail === "string" ? result.detail : "평가를 저장하지 못했어요. 다시 눌러주세요.");
+      }
+      selected = payload.helpful;
+      positive.setAttribute("aria-pressed", String(selected === true));
+      negative.setAttribute("aria-pressed", String(selected === false));
+      closeForm();
+      retry.hidden = true;
+      retryAction = null;
+      links.replaceChildren();
+      status.textContent = result.message || "평가를 남겼어요. 답변 개선에 참고할게요.";
+    }catch(error){
+      status.textContent = error.message || "평가를 저장하지 못했어요. 다시 눌러주세요.";
+      return;
+    }finally{
+      setFeedbackSaving(false);
+    }
+    if(result.next_action === "retry_recommendations" || result.next_action === "explain"){
+      await followup(makeFollowup(payload));
+    }else if(result.next_action === "review_requested"){
+      status.textContent = result.message || "정보 확인 요청을 남겼어요. 확인이 끝난 상태는 아니므로 공식 안내도 확인해 주세요.";
+      showOfficialLinks(payload.policy_index);
+    }
+  }
+  positive.addEventListener("click", () => {
+    if(selected === true){ closeForm(); return; }
+    saveFeedback({helpful: true, reason: null, policy_index: null, policy_indices: null, details: ""});
+  });
+  negative.addEventListener("click", () => {
+    if(!canAct()) return;
+    form.hidden = !form.hidden;
+    negative.setAttribute("aria-expanded", String(!form.hidden));
+    if(!form.hidden) reason.focus();
+  });
+  cancel.addEventListener("click", () => { closeForm(); negative.focus(); });
+  reason.addEventListener("change", updateReason);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if(!["mismatch", "explanation", "outdated"].includes(reason.value)){
+      status.textContent = "아쉬운 이유를 먼저 선택해주세요.";
+      reason.focus();
+      return;
+    }
+    const selectedIndices = reason.value === "mismatch" && policies.length
+      ? policyChecks.flatMap((checkbox, index) => checkbox.checked ? [index] : []) : null;
+    if(selectedIndices !== null && !selectedIndices.length){
+      status.textContent = "맞지 않는 정책을 하나 이상 선택해주세요.";
+      policyChecks[0].focus();
+      return;
+    }
+    saveFeedback({
+      helpful: false, reason: reason.value,
+      policy_index: reason.value !== "outdated" || !policies.length || target.value === "" ? null : Number(target.value),
+      policy_indices: selectedIndices,
+      details: details.value.trim()
+    });
+  });
+  retry.addEventListener("click", () => { if(retryAction) followup(retryAction); });
+  updateReason();
+  group.append(positive, negative, form, status, retry, links);
+  turn.reply.append(group);
+}
+
+function selectConversationTurn(index, scroll = false){
+  const turn = conversationTurns[index];
+  if(!turn?.data) return;
+  selectedConversationIndex = index;
+  conversationTurns.forEach((item, position) => item.node.classList.toggle("is-selected", position === index));
+  renderPolicies(turn.data.results, turn.data.answer, turn.query);
+  els.results.classList.add("show");
+  policyPlaceholder.hidden = true;
+  els.googleSearchLink.href = "https://www.google.com/search?q=" + encodeURIComponent(`대전 청년 ${turn.query}`);
+  els.externalSearch.classList.add("show");
+  if(scroll) scrollToContent(policyPanel);
+}
+
+function renderEligibility(eligibility){
+  if(!Array.isArray(eligibility?.checks) || !eligibility.checks.length) return "";
+  return `<span class="eligibility-checks">
+    <strong class="eligibility-heading">신청 조건 확인</strong>
+    ${eligibility.checks.map(check => `<span class="eligibility-item">
+      <strong>${escapeHtml(check.label)} · ${escapeHtml(check.status)}</strong>
+      ${check.evidence ? `<q>${escapeHtml(check.evidence)}</q>` : ""}
+    </span>`).join("")}
+    <span class="eligibility-note">세부 신청 요건은 공식 공고에서 확인해주세요.</span>
+  </span>`;
+}
+
+function renderApplication(application){
+  if(!application) return "";
+  const labels = {upcoming: "접수 전", open: "접수 중", closed: "마감", unknown: "공고 확인 필요"};
+  const status = application.status;
+  const url = typeof application.url === "string" && application.url.startsWith("https://")
+    ? application.url : "";
+  const linkLabel = status === "open" ? "공식 신청 페이지 ↗" : "공식 신청 안내 ↗";
+  return `<div class="policy-application">
+    <div class="policy-application-header">
+      <strong>모집 상태</strong>
+      <span class="policy-application-status" data-status="${escapeHtml(status)}">${labels[status] ?? labels.unknown}</span>
+    </div>
+    ${application.period ? `<p class="policy-application-period">${escapeHtml(application.period)} · 공고 기준, 한국시간</p>` : ""}
+    ${url ? `<a class="detail-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>` : ""}
+  </div>`;
+}
+
+function renderPolicies(results = [], answer = "", query = ""){
+  // 정책 목록은 카드로 그리고, 정책별 설명은 상세 팝업에서 열 수 있도록 보관합니다.
+  currentPolicies = results;
+  currentPolicyAnswer = String(answer || "");
+  currentPolicyQuery = query;
+  els.policyTitle.textContent = results.length
+    ? `정책추천 ${results.length}가지` : "정책추천";
+  if(!results.length){
+    els.policyList.innerHTML = '<p class="policy-card">관련 정책을 찾지 못했습니다.</p>';
+    return;
+  }
+  els.policyList.innerHTML = results.map((item, index) => {
+    const reasons = Array.isArray(item.reasons) ? item.reasons : [];
+    return `
+      <article class="policy-card">
+        <button class="policy-open" type="button" data-policy-index="${index}"
+          aria-haspopup="dialog" aria-controls="policyDialog">
+          <span class="policy-head">
+            <span class="policy-rank">${escapeHtml(item.rank ?? index + 1)}</span>
+            <span class="policy-name">${escapeHtml(item.policy_name)}</span>
+          </span>
+          <span class="policy-summary">${reasons.length
+            ? reasons.map(reason => `• ${escapeHtml(reason)}`).join("<br>")
+            : "사용자 질문과 관련된 정책이에요."}</span>
+          ${renderEligibility(item.eligibility)}
+        </button>
+        ${renderApplication(item.application)}
+      </article>`;
+  }).join("");
+}
+
+function getPolicyDetail(index){
+  const policy = currentPolicies[index];
+  // 제목과 순위는 서버에서 원본 검색 결과로 붙인 구분자입니다.
+  const heading = `### ${policy.rank ?? index + 1}. ${policy.policy_name}`;
+  const start = currentPolicyAnswer.indexOf(heading);
+  if(start < 0) return "";
+  let text = currentPolicyAnswer.slice(start + heading.length);
+  const end = text.search(/^### /m);
+  if(end >= 0) text = text.slice(0, end);
+  return text.split("공식 페이지:")[0].replace(/\n---\s*$/, "").trim();
+}
+
+function openPolicyDetails(index, trigger){
+  const policy = currentPolicies[index];
+  if(!policy) return;
+  lastPolicyTrigger = trigger;
+  document.getElementById("policyDialogTitle").textContent = policy.policy_name;
+  const detail = getPolicyDetail(index);
+  const container = document.getElementById("policyDialogDetails");
+  container.replaceChildren();
+  function addSection(title, text){
+    const section = document.createElement("section");
+    section.className = "policy-detail-section";
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    section.append(heading, paragraph);
+    container.append(section);
+  }
+  if(detail){
+    const parts = detail.split(/^(추천 이유|주요 지원 내용|확인해야 할 조건):\s*/m);
+    if(parts[0].trim()) addSection("정책 안내", parts[0].trim());
+    for(let i = 1; i < parts.length; i += 2){
+      addSection(parts[i], (parts[i + 1] || "공식 공고를 확인해주세요.").trim());
+    }
+  }else{
+    const reasons = Array.isArray(policy.reasons) ? policy.reasons : [];
+    addSection("추천 이유", reasons.length ? reasons.join("\n") : "질문과 관련된 정책이에요.");
+    addSection("신청 전 확인", "지원 내용과 신청 자격, 모집 기간은 아래 공식 페이지에서 확인해주세요.");
+  }
+  const link = document.getElementById("policyDialogLink");
+  link.hidden = true;
+  link.removeAttribute("href");
+  try{
+    const url = new URL(policy.url);
+    if(["http:", "https:"].includes(url.protocol)){
+      link.href = url.href;
+      link.hidden = false;
+    }
+  }catch{}
+  policyDialog.showModal();
+  policyDialog.scrollTop = 0;
+  document.body.classList.add("policy-dialog-open");
+}
+
+els.policyList.addEventListener("click", event => {
+  const button = event.target.closest("[data-policy-index]");
+  if(button) openPolicyDetails(Number(button.dataset.policyIndex), button);
+});
+document.getElementById("policyDialogClose").addEventListener("click", () => policyDialog.close());
+policyDialog.addEventListener("click", event => {
+  if(event.target !== policyDialog) return;
+  const rect = policyDialog.getBoundingClientRect();
+  if(event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom){
+    policyDialog.close();
+  }
+});
+policyDialog.addEventListener("close", () => {
+  document.body.classList.remove("policy-dialog-open");
+  if(lastPolicyTrigger?.isConnected) lastPolicyTrigger.focus({preventScroll:true});
+});
+
+
+/* =========================
+   Query quality helper
+========================= */
+
+function getQueryQualityMessage(query){
+
+  const q = String(query ?? "").trim();
+
+  const broadWords = [
+    "취업",
+    "지원",
+    "정책",
+    "도움",
+    "뭐가 있어",
+    "뭐 있어",
+    "알려줘"
+  ];
+
+  const detailWords = [
+    "취준",
+    "취업 준비",
+    "구직",
+    "면접",
+    "인턴",
+    "일자리",
+    "자격증",
+    "시험",
+    "어학",
+    "토익",
+    "월세",
+    "전세",
+    "보증금",
+    "주거",
+    "자취",
+    "창업",
+    "사업",
+    "초기 자금",
+    "모임",
+    "네트워킹",
+    "공연",
+    "전시",
+    "결혼",
+    "신혼",
+    "대학생",
+    "미취업",
+    "재직"
+  ];
+
+  const hasBroadWord =
+    broadWords.some(word => q.includes(word));
+
+  const hasDetailWord =
+    detailWords.some(word => q.includes(word));
+
+  const hasUsefulContext =
+    /(\d{2})\s*(살|세)/.test(q)
+    || q.includes("대전")
+    || hasDetailWord;
+
+  if(
+    q.length < 10
+    || (hasBroadWord && !hasUsefulContext)
+    || (q.includes("취업") && !hasDetailWord && q.length < 28)
+  ){
+    return (
+      "<strong>질문이 조금 넓어요.</strong> "
+      + "검색은 진행하지만, 현재 상태나 원하는 지원을 한 가지 더 적으면 추천 정확도가 높아집니다. "
+      + "예: ‘24살 미취업 청년인데 면접·취업 준비 지원이 필요해.’"
+    );
+  }
+
+  return "";
+}
+
+
+function renderQueryQuality(query){
+
+  const message =
+    getQueryQualityMessage(query);
+
+  if(!message){
+
+    els.queryQuality.innerHTML = "";
+    els.queryQuality.classList.remove(
+      "show"
+    );
+
+    return;
+  }
+
+  els.queryQuality.innerHTML =
+    message;
+
+  els.queryQuality.classList.add(
+    "show"
+  );
+
+}
+
+
+/* =========================
+   Search
+========================= */
+
+let searchProgressTimer = null;
+function setInteractionDisabled(active){
+  els.searchBtn.disabled = active;
+  els.resetBtn.disabled = active;
+  els.input.disabled = active;
+  document.querySelectorAll(".chip").forEach(chip => { chip.disabled = active; });
+  chatHistory.querySelectorAll(".answer-feedback button, .answer-feedback select, .answer-feedback textarea, .answer-feedback input")
+    .forEach(control => { control.disabled = active || control.dataset.needsReason === "true"; });
+}
+
+function setFeedbackSaving(active){
+  feedbackSavePending = active;
+  setInteractionDisabled(active);
+}
+
+function updateSearchProgress(value){
+  const percent = Math.floor(value);
+  document.getElementById("searchProgress").value = percent;
+  document.getElementById("searchProgressPercent").textContent = `${percent}%`;
+}
+
+function setSearchLoading(active){
+  clearInterval(searchProgressTimer);
+  searchProgressTimer = null;
+  if(active){
+    const started = Date.now();
+    updateSearchProgress(0);
+    document.getElementById("searchProgressLabel").textContent = "예상 진행률";
+    searchProgressTimer = setInterval(() => {
+      const seconds = (Date.now() - started) / 1000;
+      updateSearchProgress(Math.min(95, 95 * (1 - Math.exp(-seconds / 45))));
+    }, 250);
+  }
+  document.getElementById("searchLoading").hidden = !active;
+  setInteractionDisabled(active);
+  els.searchBtn.textContent = active ? "답변 기다리는 중…" : (conversationTurns.length ? "보내기" : "정책 찾아보기");
+  els.results.setAttribute("aria-busy", String(active));
+  policyPanel.setAttribute("aria-busy", String(active));
+  policyPlaceholder.hidden = active || selectedConversationIndex >= 0;
+}
+
+async function runPipeline({queryOverride, feedbackContext} = {}){
+  // 보내기 버튼이나 Enter로 실행되는 함수입니다. 입력을 확인하고 상담 요청을 시작합니다.
+  if(els.searchBtn.disabled || feedbackSavePending) return false;
+  const isFollowup = typeof queryOverride === "string";
+  const query = (isFollowup ? queryOverride : els.input.value).trim();
+  if(!query){
+    els.validation.textContent = "먼저 상황을 한 문장으로 입력해주세요.";
+    return false;
+  }
+  els.validation.textContent = "";
+  els.queryQuality.innerHTML = "";
+  els.queryQuality.classList.remove("show");
+  const firstTurn = conversationTurns.length === 0;
+  setResultsLayout(true);
+  const history = buildConversationHistory();
+  const turnIndex = startChatTurn(query);
+  if(!isFollowup) els.input.value = "";
+  setSearchLoading(true);
+  els.resetBtn.style.display = "inline";
+  els.results.classList.remove("show");
+  els.pipeline.classList.add("show");
+  resetSteps();
+  if(firstTurn) scrollToContent(document.getElementById("chatWorkspace"));
+  let succeeded = false;
+  try{
+    setStep(1, "active");
+    setStep(2, "active");
+    // /chat 요청 본문에 이번 질문, 이전 대화, 상담 식별자를 담습니다.
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        query, history, conversation_id: conversationId,
+        ...(feedbackContext ? {feedback: feedbackContext} : {})
+      })
+    });
+    let data;
+    try{
+      data = await response.json();
+    }catch{
+      throw new Error("서버 응답을 읽지 못했습니다. 잠시 후 다시 보내주세요.");
+    }
+    if(!response.ok) throw new Error(data.detail || "질문을 다시 입력해주세요.");
+    if(!Array.isArray(data.results)) throw new Error("정책 목록을 읽지 못했습니다. 다시 보내주세요.");
+    [1,2,3,4].forEach(number => setStep(number, "done"));
+    finishChatTurn(turnIndex, data);
+    // 재추천 결과가 없으면 거절한 이전 정책을 새 결과처럼 남겨두지 않습니다.
+    if(feedbackContext && data.results.length === 0) selectConversationTurn(turnIndex);
+    clearInterval(searchProgressTimer);
+    searchProgressTimer = null;
+    updateSearchProgress(100);
+    document.getElementById("searchProgressLabel").textContent = "상담 완료";
+    await new Promise(resolve => setTimeout(resolve, 300));
+    succeeded = true;
+  }catch(err){
+    console.error(err);
+    const message = err.message || "질문을 다시 입력해주세요.";
+    finishChatTurn(turnIndex, null, message);
+    els.validation.textContent = message;
+    if(selectedConversationIndex >= 0) selectConversationTurn(selectedConversationIndex);
+    else policyPlaceholder.hidden = false;
+  }finally{
+    els.pipeline.classList.remove("show");
+    setSearchLoading(false);
+    if(selectedConversationIndex >= 0) els.results.classList.add("show");
+    scrollChat();
+  }
+  return succeeded;
+}
+
+els.searchBtn.addEventListener("click", runPipeline);
+els.input.addEventListener("keydown", event => {
+  if(event.key === "Enter" && !event.shiftKey && !event.isComposing){
+    event.preventDefault();
+    runPipeline();
+  }
+});
+els.resetBtn.addEventListener("click", () => {
+  if(els.searchBtn.disabled) return;
+  resetPolicyDetails();
+  conversationTurns.length = 0;
+  conversationId = null;
+  selectedConversationIndex = -1;
+  chatHistory.replaceChildren();
+  setResultsLayout(false);
+  els.input.value = "";
+  els.validation.textContent = "";
+  els.queryQuality.innerHTML = "";
+  els.queryQuality.classList.remove("show");
+  els.pipeline.classList.remove("show");
+  els.results.classList.remove("show");
+  els.resetBtn.style.display = "none";
+  els.policyList.replaceChildren();
+  els.policyTitle.textContent = "정책추천";
+  els.externalSearch.classList.remove("show");
+  els.googleSearchLink.href = "#";
+  policyPlaceholder.hidden = false;
+  resetSteps();
+  scrollToContent(composer);
+  els.input.focus({preventScroll: true});
+});
+
+</script>
+
+</body>
+</html>
